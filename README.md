@@ -1,70 +1,225 @@
-# Getting Started with Create React App
+# 🎓 Yearbook App - Aplikasi Buku Tahunan Siswa
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplikasi modern untuk menampilkan profil siswa dalam bentuk card yang elegant dan responsive. Dibuat dengan React JS dan CSS Modules.
 
-## Available Scripts
+## ✨ Fitur
 
-In the project directory, you can run:
+- 📋 Menampilkan daftar siswa dalam bentuk card modern
+- 🔍 Search siswa berdasarkan nama (real-time)
+- 🎯 Filter berdasarkan kelas (XI, XII)
+- 📚 Filter berdasarkan jurusan (RPL, TKJ, MM)
+- 📱 Fully responsive (mobile & desktop)
+- 🎨 Dark mode dengan gradient modern
+- ✨ Smooth animations dan hover effects
+- 🚫 Empty state ketika data tidak ditemukan
+- ⚡ Performance optimized dengan useMemo
 
-### `npm start`
+## 🛠️ Teknologi
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React JS** - Library JavaScript untuk UI
+- **CSS Modules** - Styling modular dan scoped
+- **React Hooks** - useState, useMemo untuk state management
+- **Functional Components** - Modern React pattern
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📁 Struktur Folder
 
-### `npm test`
+```
+yearbook-app/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Navbar.js
+│   │   ├── Navbar.module.css
+│   │   ├── SearchBar.js
+│   │   ├── SearchBar.module.css
+│   │   ├── StudentCard.js
+│   │   ├── StudentCard.module.css
+│   │   ├── StudentList.js
+│   │   └── StudentList.module.css
+│   ├── data/
+│   │   └── studentsData.js
+│   ├── App.js
+│   ├── App.module.css
+│   ├── index.js
+│   └── index.css
+├── package.json
+└── README.md
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Cara Install & Menjalankan
 
-### `npm run build`
+### Prerequisites
+- Node.js (versi 14 atau lebih baru)
+- npm atau yarn
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Langkah-langkah:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. **Masuk ke folder project**
+   ```bash
+   cd yearbook-app
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. **Install dependencies** (sudah terinstall saat create-react-app)
+   ```bash
+   npm install
+   ```
 
-### `npm run eject`
+3. **Jalankan aplikasi**
+   ```bash
+   npm start
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+4. **Buka browser**
+   - Aplikasi akan otomatis terbuka di `http://localhost:3000`
+   - Jika tidak, buka manual di browser
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+5. **Build untuk production** (opsional)
+   ```bash
+   npm run build
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 📊 Data Siswa
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Data siswa disimpan dalam file `src/data/studentsData.js` sebagai Array of Objects dengan struktur:
 
-## Learn More
+```javascript
+{
+  id: 1,
+  nama: "Ahmad Rizki Pratama",
+  kelas: "XII",
+  jurusan: "RPL",
+  foto: "https://i.pravatar.cc/300?img=12",
+  quote: "Code is poetry, bugs are just unexpected features."
+}
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Total: 10 siswa dummy dengan berbagai kelas dan jurusan.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🎨 Desain & Styling
 
-### Code Splitting
+### Color Palette
+- **Background**: Dark gradient (#0f0c29, #302b63, #24243e)
+- **Primary**: Purple-Blue gradient (#667eea, #764ba2)
+- **Text**: Light gray (#e2e8f0, #a0aec0)
+- **Cards**: Semi-transparent white dengan blur effect
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Animations
+- Fade in on load
+- Hover scale effect pada cards
+- Smooth transitions (0.3s - 0.4s)
+- Float animation pada logo
+- Pulse animation pada empty state
 
-### Analyzing the Bundle Size
+### Responsive Breakpoints
+- Mobile: < 768px
+- Tablet: 769px - 1024px
+- Desktop: > 1024px
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🔧 Component Breakdown
 
-### Making a Progressive Web App
+### 1. **Navbar**
+- Logo dengan animasi float
+- Tagline aplikasi
+- Sticky position
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### 2. **SearchBar**
+- Input search dengan icon
+- 2 dropdown filter (Kelas & Jurusan)
+- Real-time filtering
 
-### Advanced Configuration
+### 3. **StudentCard**
+- Foto siswa dengan overlay
+- Nama, kelas, jurusan
+- Quote/bio dengan styling khusus
+- Hover effects
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 4. **StudentList**
+- Grid layout responsive
+- Render cards menggunakan .map()
+- Empty state component
 
-### Deployment
+### 5. **App (Main)**
+- State management untuk search & filter
+- useMemo untuk optimasi filtering
+- Layout utama aplikasi
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 💡 Cara Modifikasi
 
-### `npm run build` fails to minify
+### Menambah Data Siswa
+Edit file `src/data/studentsData.js`:
+```javascript
+{
+  id: 11,
+  nama: "Nama Siswa Baru",
+  kelas: "XII",
+  jurusan: "RPL",
+  foto: "https://i.pravatar.cc/300?img=25",
+  quote: "Quote inspiratif di sini"
+}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Mengubah Warna
+Edit file CSS Module yang sesuai, cari gradient atau color values:
+```css
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+```
+
+### Menambah Filter Baru
+1. Tambah state di `App.js`
+2. Tambah dropdown di `SearchBar.js`
+3. Update logic filtering di `useMemo`
+
+## 📝 Best Practices yang Diterapkan
+
+✅ Component-based architecture  
+✅ CSS Modules untuk styling isolation  
+✅ React Hooks untuk state management  
+✅ useMemo untuk performance optimization  
+✅ Responsive design  
+✅ Clean code dengan komentar seperlunya  
+✅ Semantic HTML  
+✅ Accessibility considerations  
+✅ Modern ES6+ syntax  
+✅ Proper file organization  
+
+## 🎯 Learning Points
+
+Project ini mengajarkan:
+- Array methods (.map(), .filter())
+- React state management
+- Component composition
+- CSS Modules
+- Responsive design
+- Animation & transitions
+- Performance optimization
+- Modern UI/UX patterns
+
+## 📸 Screenshots
+
+Aplikasi menampilkan:
+- Navbar dengan gradient modern
+- Search bar dengan filter
+- Grid cards yang responsive
+- Hover effects yang smooth
+- Empty state yang informatif
+
+## 🤝 Kontribusi
+
+Untuk menambah fitur atau memperbaiki bug:
+1. Fork repository
+2. Buat branch baru
+3. Commit changes
+4. Push ke branch
+5. Buat Pull Request
+
+## 📄 License
+
+MIT License - bebas digunakan untuk pembelajaran
+
+## 👨‍💻 Author
+
+Dibuat dengan ❤️ untuk pembelajaran React JS
+
+---
+
+**Happy Coding! 🚀**
